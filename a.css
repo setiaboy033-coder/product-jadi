@@ -1,0 +1,225 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  background-image: url("icegif-917.gif");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow-x: hidden;
+}
+
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 60px;
+}
+
+
+/* HEADER */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: 26px;
+}
+
+p {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* RAIN TOGGLE */
+
+.rain-toggle {
+  width: 170px;
+  height: 40px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  padding: 0 12px;
+  transition: 0.3s;
+}
+
+.toggle-circle {
+  width: 22px;
+  height: 22px;
+  background: #00e5ff;
+  border-radius: 50%;
+  position: absolute;
+  left: 10px;
+  transition: 0.3s;
+}
+
+.rain-active .toggle-circle {
+  transform: translateX(110px);
+  background: #4fc3f7;
+}
+
+#rainLabel {
+  width: 100%;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* PROGRESS */
+
+.progress-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 12px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+#progressFill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00e5ff, #4fc3f7);
+  transition: 0.4s ease;
+}
+
+#progressText {
+  font-size: 13px;
+}
+
+/* BADGE */
+
+.badge {
+  display: none;
+  margin-bottom: 15px;
+  padding: 10px;
+  text-align: center;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #ffd700, #ff9800);
+  color: black;
+  font-weight: bold;
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* CARD */
+
+.card {
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(20px);
+  border-radius: 25px;
+  padding: 25px;
+}
+
+/* GRID */
+
+#week {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+/* DAY */
+
+.day {
+  background: rgba(0,0,0,0.35);
+  border-radius: 18px;
+  padding: 18px;
+  transition: 0.3s;
+}
+
+.day:hover {
+  background: rgba(0,0,0,0.45);
+}
+
+.day-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* WORKOUT */
+
+.workout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+.workout-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workout-info {
+  font-size: 11px;
+  background: rgba(255,255,255,0.15);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.2);
+  cursor: pointer;
+}
+
+input[type="checkbox"]:checked + span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* MOBILE PREMIUM */
+
+@media (max-width: 600px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .rain-toggle {
+    width: 100%;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  #week {
+    grid-template-columns: 1fr;
+  }
+
+  .day {
+    padding: 15px;
+  }
+}
